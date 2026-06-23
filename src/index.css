@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+  Base styles live inside @layer base so Tailwind utilities (mx-auto, px-*,
+  max-w-*) still win the cascade. Unlayered resets silently override utilities
+  in Tailwind v4 — keep all bare element selectors layered.
+*/
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #03050a;
+    color: #e5e9f0;
+    font-family: 'Saira', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+/* Helper classes — safe unlayered, no collision with utilities. */
+.font-display { font-family: 'Orbitron', sans-serif; }
+.font-cond    { font-family: 'Saira Condensed', sans-serif; }
+
+/* Lightsaber glow utility driven by a --saber CSS variable per section. */
+.saber-text {
+  color: var(--saber, #3b82f6);
+  text-shadow:
+    0 0 8px var(--saber, #3b82f6),
+    0 0 24px color-mix(in srgb, var(--saber, #3b82f6) 60%, transparent);
+}
+
+.saber-blade {
+  background: linear-gradient(90deg,
+    transparent,
+    color-mix(in srgb, var(--saber, #3b82f6) 90%, white) 50%,
+    transparent);
+  box-shadow:
+    0 0 10px var(--saber, #3b82f6),
+    0 0 30px var(--saber, #3b82f6),
+    0 0 60px color-mix(in srgb, var(--saber, #3b82f6) 50%, transparent);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 1; }
+}
+
+@keyframes saberIgnite {
+  0%   { transform: scaleX(0); opacity: 0; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+@keyframes saberHum {
+  0%, 100% { opacity: 0.85; filter: brightness(1); }
+  50%      { opacity: 1;    filter: brightness(1.25); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-2000px); }
+}
+
+.saber-hum { animation: saberHum 2.4s ease-in-out infinite; }
+.float-slow { animation: floatSlow 6s ease-in-out infinite; }
+
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: #03050a; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#3b82f6, #ef4444); border-radius: 0; }
