@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import StarCanvas from './components/ui/StarCanvas'
 import Nav from './components/ui/Nav'
 import Hero from './sections/Hero'
+import OpeningCrawl from './sections/OpeningCrawl'
 import Eras from './sections/Eras'
 import Footer from './sections/Footer'
 
@@ -27,6 +28,7 @@ export default function App() {
       <Nav />
       <main className="relative">
         <Hero />
+        <OpeningCrawl />
         <Eras />
         <Footer />
       </main>

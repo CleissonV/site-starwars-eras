@@ -4,7 +4,16 @@ export interface Character {
   name: string
   role: string
   saber: string
+  species: string
+  homeworld: string
+  affiliation: string
   blurb: string
+  quote: string
+}
+
+export interface EraEvent {
+  year: string
+  text: string
 }
 
 export interface Era {
@@ -15,8 +24,11 @@ export interface Era {
   period: string
   saber: string
   glow: string
-  description: string
   planet: string
+  tagline: string
+  lore: string[]
+  events: EraEvent[]
+  quote: { text: string; author: string }
   characters: Character[]
   trailer: string
 }

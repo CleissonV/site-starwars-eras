@@ -71,6 +71,57 @@
 .saber-hum { animation: saberHum 2.4s ease-in-out infinite; }
 .float-slow { animation: floatSlow 6s ease-in-out infinite; }
 
+/* Opening crawl */
+.crawl-viewport {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  height: 100%;
+  overflow: hidden;
+  perspective: 400px;
+  -webkit-mask-image: linear-gradient(to top, transparent 6%, #000 45%);
+  mask-image: linear-gradient(to top, transparent 6%, #000 45%);
+}
+.crawl-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 90%;
+  transform-origin: 50% 100%;
+  transform: rotateX(26deg);
+  text-align: center;
+  color: #facc15;
+  padding: 0 8%;
+  animation: crawl 44s linear infinite;
+}
+.crawl-intro {
+  font-family: 'Saira Condensed', sans-serif;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-size: clamp(0.8rem, 2.5vw, 1.1rem);
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+.crawl-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 7vw, 4rem);
+  letter-spacing: 0.1em;
+  margin-bottom: 2.5rem;
+}
+.crawl-para {
+  font-family: 'Saira', sans-serif;
+  font-weight: 500;
+  font-size: clamp(1.1rem, 3.2vw, 1.9rem);
+  line-height: 1.6;
+  margin-bottom: 1.6rem;
+  text-align: justify;
+}
+@keyframes crawl {
+  0%   { top: 95%; }
+  100% { top: -160%; }
+}
+
 ::-webkit-scrollbar       { width: 5px; }
 ::-webkit-scrollbar-track { background: #03050a; }
 ::-webkit-scrollbar-thumb { background: linear-gradient(#3b82f6, #ef4444); border-radius: 0; }
