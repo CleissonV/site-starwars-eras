@@ -16,6 +16,7 @@ export default function EraBlock({ era, align }: Props) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
 
   const indexY = useTransform(scrollYProgress, [0, 1], ['30%', '-30%'])
+  const posterY = useTransform(scrollYProgress, [0, 1], ['14%', '-14%'])
   const glowOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0, 0.6, 0])
 
   return (
@@ -46,12 +47,32 @@ export default function EraBlock({ era, align }: Props) {
       </motion.span>
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10">
-        <div className={`max-w-2xl ${align === 'right' ? 'ml-auto text-right' : ''}`}>
+        <div className={`flex flex-col lg:flex-row items-center gap-10 lg:gap-16 ${align === 'right' ? 'lg:flex-row-reverse' : ''}`}>
+          {/* Official key art poster */}
+          <motion.figure style={{ y: posterY }} className="shrink-0 w-[240px] sm:w-[280px] float-slow">
+            <div
+              className="relative overflow-hidden rounded-md"
+              style={{ border: `1px solid ${era.saber}`, boxShadow: `0 0 30px ${era.glow}` }}
+            >
+              <img
+                src={`/posters/${era.id}.jpg`}
+                alt={`Pôster oficial — ${era.subtitle}`}
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 text-[9px] font-cond tracking-[0.2em] uppercase text-white/25 text-center">
+              Pôster oficial © Lucasfilm / Disney
+            </figcaption>
+          </motion.figure>
+
+          {/* Text */}
+          <div className="max-w-2xl">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={`flex items-center gap-3 text-[11px] font-cond tracking-[0.35em] uppercase mb-4 ${align === 'right' ? 'justify-end' : ''}`}
+            className="flex items-center gap-3 text-[11px] font-cond tracking-[0.35em] uppercase mb-4"
             style={{ color: era.saber }}
           >
             <span className="w-7 h-px" style={{ background: era.saber }} />
@@ -105,12 +126,13 @@ export default function EraBlock({ era, align }: Props) {
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
             onClick={() => setTrailerOpen(true)}
-            className={`inline-flex items-center gap-3 px-7 py-3.5 rounded-sm font-cond text-sm tracking-[0.2em] uppercase text-white transition-transform hover:scale-105 ${align === 'right' ? 'ml-auto' : ''}`}
+            className="inline-flex items-center gap-3 px-7 py-3.5 rounded-sm font-cond text-sm tracking-[0.2em] uppercase text-white transition-transform hover:scale-105"
             style={{ border: `1px solid ${era.saber}`, boxShadow: `0 0 20px ${era.glow}` }}
           >
             <FaPlay style={{ color: era.saber, fontSize: '0.7rem' }} />
             Assistir Trailer
           </motion.button>
+          </div>
         </div>
 
         <SaberDivider color={era.saber} />
